@@ -1,0 +1,26 @@
+[workspace]
+
+[package]
+name = "flash-theme-sf2ce"
+version = "0.2.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Street Fighter II': Champion Edition (Capcom CPS-1) arcade WASM theme for Flash Pinyin powered by cps1-emu"
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cps1-emu = { path = "../cps1-emu" }
+flash-pinyin-theme-sdk = { path = "../s-ime/crates/flash-pinyin-theme-sdk" }
+
+[build-dependencies]
+cps1-emu = { path = "../cps1-emu", features = ["rom-loader"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,5 @@
+/target
+/roms/*.zip
+/roms/*.ZIP
+/dist/*.wasm
+.DS_Store
